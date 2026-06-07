@@ -1,0 +1,22 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "netease-playlist-importer"
+version = "0.1.0"
+description = "A local web app for importing Excel playlists into NetEase Cloud Music while preserving row order."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Netease Playlist Importer contributors" }]
+dependencies = [
+  "cryptography>=42.0.0",
+  "openpyxl>=3.1.0",
+]
+
+[project.scripts]
+netease-playlist-importer = "netease_playlist_importer.server:main"
+
+[tool.setuptools.package-data]
+netease_playlist_importer = ["static/*"]

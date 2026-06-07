@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>网易云歌单导入</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="topbar">
+        <div>
+          <h1>网易云歌单导入</h1>
+          <p>从 Excel 或粘贴文本读取歌名和歌手，匹配网易云歌曲，创建或更新歌单，并保持输入顺序。</p>
+        </div>
+        <div class="status-pill" id="sessionStatus">本地运行</div>
+      </section>
+
+      <section class="workspace">
+        <aside class="panel controls">
+          <label class="field">
+            <span>歌单名称</span>
+            <input id="playlistName" value="Imported Playlist" />
+          </label>
+
+          <div class="tabs" role="tablist" aria-label="输入方式">
+            <button id="excelTab" class="tab active" type="button">Excel</button>
+            <button id="pasteTab" class="tab" type="button">粘贴文本</button>
+          </div>
+
+          <div id="excelPane" class="input-pane active">
+            <label class="field">
+              <span>Excel 文件</span>
+              <input id="fileInput" type="file" accept=".xlsx,.xlsm" />
+            </label>
+            <p class="hint">支持列名：Artist / Song，或 歌手 / 歌名。</p>
+          </div>
+
+          <div id="pastePane" class="input-pane">
+            <label class="field">
+              <span>粘贴格式</span>
+              <select id="pasteMode">
+                <option value="song_artist">歌名 - 歌手</option>
+                <option value="artist_song">歌手 - 歌名</option>
+                <option value="song_artist_space">歌名  歌手（空格分隔）</option>
+                <option value="artist_song_space">歌手  歌名（空格分隔）</option>
+              </select>
+            </label>
+            <label class="field">
+              <span>歌曲文本</span>
+              <textarea id="pasteText" placeholder="Ginseng Strip 2002 - Yung Lean&#10;Kyoto - Yung Lean&#10;Yoshi City - Yung Lean"></textarea>
+            </label>
+            <p class="hint">每行一首。支持短横线、竖线、逗号、Tab，或两个以上空格分隔。</p>
+          </div>
+
+          <label class="toggle">
+            <input id="replaceToggle" type="checkbox" checked />
+            <span>导入时覆盖同名歌单内容</span>
+          </label>
+
+          <div class="actions">
+            <button id="analyzeBtn" class="primary">匹配歌曲</button>
+            <button id="importBtn" disabled>导入网易云</button>
+          </div>
+
+          <div class="progress-wrap">
+            <div class="progress-meta">
+              <span id="stageText">等待输入</span>
+              <span id="progressText">0%</span>
+            </div>
+            <div class="progress"><div id="progressBar"></div></div>
+          </div>
+        </aside>
+
+        <section class="panel results">
+          <div class="summary-grid">
+            <div><span>输入歌曲</span><strong id="totalCount">-</strong></div>
+            <div><span>匹配成功</span><strong id="matchedCount">-</strong></div>
+            <div><span>可导入</span><strong id="uniqueCount">-</strong></div>
+            <div><span>未匹配</span><strong id="unmatchedCount">-</strong></div>
+          </div>
+
+          <div id="resultBlock" class="result-block empty">
+            选择 Excel 或粘贴歌曲文本后点击“匹配歌曲”。
+          </div>
+
+          <div class="split">
+            <div>
+              <h2>未匹配</h2>
+              <div id="unmatchedList" class="list muted">暂无</div>
+            </div>
+            <div>
+              <h2>导入核对</h2>
+              <div id="verifyList" class="list muted">完成导入后显示</div>
+            </div>
+          </div>
+        </section>
+      </section>
+    </main>
+    <script src="/app.js"></script>
+  </body>
+</html>
